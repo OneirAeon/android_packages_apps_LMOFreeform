@@ -16,6 +16,7 @@ import android.view.SurfaceControl;
 
 import java.io.PrintWriter;
 
+import com.android.server.display.feature.DisplayManagerFlags;
 import com.libremobileos.freeform.ILMOFreeformDisplayCallback;
 
 public class LMOFreeformDisplayAdapter extends DisplayAdapter {
@@ -38,9 +39,10 @@ public class LMOFreeformDisplayAdapter extends DisplayAdapter {
             Handler handler,
             DisplayDeviceRepository listener,
             LogicalDisplayMapper logicalDisplayMapper,
-            Handler uiHandler
+            Handler uiHandler,
+            DisplayManagerFlags featureFlags
     ) {
-        super(syncRoot, context, handler, listener, TAG);
+        super(syncRoot, context, handler, listener, TAG, featureFlags);
         mHandler = handler;
         mUiHandler = uiHandler;
         mLogicalDisplayMapper = logicalDisplayMapper;
